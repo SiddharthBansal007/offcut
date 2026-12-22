@@ -1,0 +1,68 @@
+---
+import { WEEKS, engines, fixes, label, nextFix, questions, quotedAt, shares, status, total, you } from '../data/board.js';
+const w = WEEKS;
+const s = shares(w);
+const next = nextFix(w);
+const X = (i) => 10 + ((i - 1) / (WEEKS - 1)) * 300;
+const Y = (n) => 108 - (n / total) * 96;
+const path = Array.from({ length: WEEKS }, (_, i) => `${i ? 'L' : 'M'}${X(i + 1)} ${Y(quotedAt(i + 1))}`).join('');
+---
+<div class="board" data-board>
+  <div class="board-top">
+    <p><strong>{you}</strong><span>Product preview with sample data. The bakery is invented.</span></p>
+    <div class="weeks">
+      <button type="button" class="play" data-play>Play eight weeks</button>
+      <label><span data-week-label>Week {w}</span><input type="range" min="1" max={WEEKS} value={w} data-week /></label>
+    </div>
+  </div>
+
+  <div class="board-main">
+    <div class="grid-wrap" tabindex="0" role="region" aria-label="Answers by question and AI engine">
+      <table class="grid">
+        <caption class="sr">Whether {you} is quoted, mentioned or absent, by question and AI engine</caption>
+        <thead><tr><th scope="col">Question</th>{engines.map((e) => <th scope="col">{e}</th>)}</tr></thead>
+        <tbody>
+          {questions.map((q, qi) => (
+            <tr><th scope="row">{q.q}</th>
+              {q.at.map((c, ei) => <td><button type="button" class={`tag ${status(c, w)}`} data-q={qi} data-e={ei} aria-pressed={qi === 0 && ei === 0 ? 'true' : 'false'}>{label[status(c, w)]}</button></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="side">
+      <p class="figure"><b data-count>{quotedAt(w)}</b> of {total} answers quote you</p>
+      <svg viewBox="0 0 320 132" role="img" aria-label={`Answers quoting ${you} rise from ${quotedAt(1)} in week 1 to ${quotedAt(WEEKS)} in week ${WEEKS}`} data-line>
+        <line class="axis" x1="10" x2="310" y1="108" y2="108" />
+        {fixes.map((f) => <line class="mark" x1={X(f.week)} x2={X(f.week)} y1="12" y2="108" />)}
+        <path d={path} />
+        <circle r="6" cx={X(w)} cy={Y(quotedAt(w))} data-dot />
+        <text x="10" y="126">Week 1</text><text x="310" y="126" text-anchor="end">Week {WEEKS}</text>
+      </svg>
+      <h3>Who gets quoted</h3>
+      <ul class="share">
+        {Object.entries(s).map(([n, v]) => (
+          <li class={n === you ? 'you' : ''} data-share={n}><span>{n}</span><b>{v}</b><i style={`--v:${v / total}`}></i></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="board-foot">
+    <div class="cutting" aria-live="polite" data-cutting>
+      <p class="cut-head" data-cut-head>{questions[0].q} <span>{engines[0]}</span></p>
+      <blockquote><p data-cut-text>{questions[0].yours}</p></blockquote>
+      <p class="cut-src" data-cut-src>Source: {you}</p>
+    </div>
+    <div class="fixes">
+      <h3>Next to fix</h3>
+      <p data-next><strong>{next.q}</strong> {next.lost} of {engines.length} engines quote someone else.</p>
+      <h3>Already changed</h3>
+      <ol>{fixes.map((f) => <li data-fix={f.week}><strong>{f.title}</strong><span>Week {f.week}. {f.note}</span></li>)}</ol>
+    </div>
+  </div>
+</div>
+<script>
+  import '../scripts/board.js';
+</script>

@@ -1,0 +1,26 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { sources } from '../../data/site.js';
+---
+<Guide path="/guides/get-cited/" cites={['google', 'openai', 'vercel', 'geo']}
+  description="Work in this order: let search crawlers in, serve text as HTML, answer first, add facts only you have, show your sources, then track citations."
+  answer="To get a page cited in AI search, let the search crawlers in, serve your text as plain HTML, answer the question in the first sentence, and add something other pages don’t have. Then track citations for the questions that matter to you.">
+  <h2>1. Make sure the page can be reached</h2>
+  <p>A blocked page cannot be cited. Check that robots.txt and your firewall allow OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot. Check that the page has no noindex or nosnippet tag, and that your site is included in generative AI features in Search Console.</p>
+  <h2>2. Put the text in the HTML</h2>
+  <p>Open the page source and search for your most important sentence. If it isn’t there, JavaScript is adding it later, and <a href={sources.vercel[1]}>several AI crawlers have been found not to run JavaScript</a>. Render the page on the server or build it ahead of time.</p>
+  <h2>3. Answer first, then explain</h2>
+  <p>Start each section with the sentence you would want quoted. Give the answer, the number and the condition, then add the detail below it.</p>
+  <blockquote><p>A whole sourdough loaf keeps for four to five days at room temperature.</p></blockquote>
+  <p>That sentence works anywhere because it names its subject. “It keeps for four to five days” does not, because nobody knows what “it” is.</p>
+  <h2>4. Add something only you know</h2>
+  <p>Google puts this above every other suggestion in <a href={sources.google[1]}>its guide</a>. A summary of what others have written gives an engine no reason to pick you. First-hand tests, your own numbers, real prices, photos of the work and honest failures do.</p>
+  <h2>5. Show where facts come from</h2>
+  <p>Link to the original source for every claim that is not your own. Name the author, and show the date you last checked the page. The <a href={sources.geo[1]}>GEO paper</a> tested adding citations, quotations and statistics, and reported that such edits could raise visibility, with results that varied by subject.</p>
+  <h2>6. Track citations, not only clicks</h2>
+  <p>Search Console has a generative AI performance report, and its Insights report shows your impression share for groups of queries. For other engines, write down ten questions your customers ask and run them once a month. Note whether you are cited, which page is used, and who is cited when you aren’t.</p>
+  <p>Answers change from one run to the next, so look for a pattern over several months before you react to a single result.</p>
+  <h2>How long does it take?</h2>
+  <p>Nobody can promise a date or a citation. OpenAI says a robots.txt change takes about 24 hours to register in its search. Everything after that depends on crawling, competition and how useful the page is.</p>
+  <p><a class="btn dark" href="/tools/page-checker/">Check a page now</a></p>
+</Guide>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import RobotsBuilder from '../../components/RobotsBuilder.astro';
+const description = 'Choose which AI crawlers may read your site and copy a ready robots.txt. Keep search crawlers in, and keep training crawlers out if you want to.';
+const url = new URL('/tools/robots-txt/', Astro.site).href;
+---
+<Base title="Free robots.txt builder for AI crawlers" description={description} crumbs={[['Home', '/'], ['robots.txt builder', '/tools/robots-txt/']]}
+  schema={[{ '@type': 'WebApplication', name: 'Offcut robots.txt builder', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description }]}>
+  <section class="matted page-top">
+    <div class="wrap">
+      <h1>Decide who gets a copy</h1>
+      <p class="intro">AI companies run separate crawlers for search and for training. Blocking training does not have to cost you the quote.</p>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap">
+      <h2>Build your robots.txt</h2>
+      <RobotsBuilder />
+      <p class="aside">New to this? The <a href="/guides/ai-crawlers/">guide to AI crawlers</a> explains what each one does and what blocking it costs you.</p>
+    </div>
+  </section>
+</Base>

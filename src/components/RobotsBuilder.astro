@@ -1,0 +1,35 @@
+---
+import { crawlers, jobs } from '../data/crawlers.js';
+const presets = [['quote', 'Quote me, don’t train on me'], ['open', 'Let everyone in'], ['closed', 'Classic search only']];
+---
+      <div class="robots" data-robots>
+        <div>
+          <fieldset class="switch ink">
+            <legend>Start from</legend>
+            {presets.map(([v, l], i) => <label><input type="radio" name="preset" value={v} checked={i === 0} /><span>{l}</span></label>)}
+          </fieldset>
+          <table>
+            <caption class="sr">AI crawlers, what they are for, and whether to allow them</caption>
+            <thead><tr><th scope="col">Allow</th><th scope="col">Crawler</th><th scope="col">Used for</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              {crawlers.map((c) => (
+                <tr>
+                  <td><input type="checkbox" value={c.ua} data-job={c.job} checked={c.job !== 'training'} aria-label={`Allow ${c.ua}`} /></td>
+                  <th scope="row">{c.ua}<span>{c.who}</span></th>
+                  <td>{jobs[c.job]}</td>
+                  <td>{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="file">
+          <p class="file-name">robots.txt</p>
+          <pre tabindex="0" aria-label="Generated robots.txt"><code></code></pre>
+          <button class="btn dark" type="button" data-copy aria-live="polite">Copy file</button>
+          <p class="small">robots.txt is a request, not a lock. AI Overviews and AI Mode follow your Google Search settings, not these AI tokens.</p>
+        </div>
+      </div>
+<script>
+  import '../scripts/tools.js';
+</script>

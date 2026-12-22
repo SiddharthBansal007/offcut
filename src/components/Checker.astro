@@ -1,0 +1,24 @@
+---
+const { heading = 'h2' } = Astro.props;
+const H = heading;
+---
+  <section class="matted" id="check">
+    <div class="wrap split">
+      <div>
+        <H>Put your page on the mat</H>
+        <p class="intro">Paste the source of any page. You’ll see what a crawler can read, and how each passage opens once it’s on its own.</p>
+        <p class="small">In most browsers, Ctrl+U opens the page source, or Cmd+Option+U on a Mac. Nothing you paste leaves this tab.</p>
+      </div>
+      <form data-checker novalidate>
+        <label for="source">Page source or plain text</label>
+        <textarea id="source" rows="9" spellcheck="false" placeholder="<!doctype html>" aria-describedby="check-error"></textarea>
+        <p class="error" id="check-error" data-error role="alert"></p>
+        <p class="actions"><button class="btn" type="submit">Check this page</button><button class="link" type="button" data-self>Try it on this website</button></p>
+      </form>
+    </div>
+    <div class="wrap"><div class="results" data-results hidden></div></div>
+    <noscript><p class="wrap">The checker needs JavaScript. The <a href="/guides/get-cited/">guide to getting cited</a> covers the same points as a list.</p></noscript>
+  </section>
+<script>
+  import '../scripts/tools.js';
+</script>

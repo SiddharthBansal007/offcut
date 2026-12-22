@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { crawlers, jobs } from '../../data/crawlers.js';
+import { sources } from '../../data/site.js';
+const example = `User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Allow: /`;
+---
+<Guide path="/guides/ai-crawlers/" cites={['openai', 'anthropic', 'perplexity', 'googleCrawlers', 'google', 'vercel']}
+  description="Allow OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot to stay quotable. Block training crawlers separately. Includes a robots.txt example."
+  answer="To be quoted in AI search, allow OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot. Training crawlers such as GPTBot and ClaudeBot are separate, so you can block those and still appear in answers.">
+  <h2>What are the three kinds of AI crawler?</h2>
+  <p>AI crawlers do one of three jobs. The name tells you who sent it, and the job tells you what you lose by blocking it.</p>
+  <ul>
+    <li><strong>Search crawlers</strong> build the index that answers are drawn from. Block one and you drop out of that engine’s answers.</li>
+    <li><strong>Training crawlers</strong> collect text for building models. Blocking one does not remove you from that company’s search.</li>
+    <li><strong>On-request fetchers</strong> open a page because a person just asked about it.</li>
+  </ul>
+  <h2>Which AI crawlers should you know?</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="AI crawlers by company and purpose">
+    <table>
+      <thead><tr><th scope="col">Name in robots.txt</th><th scope="col">Company</th><th scope="col">Used for</th><th scope="col">What it does</th></tr></thead>
+      <tbody>{crawlers.map((c) => <tr><th scope="row">{c.ua}</th><td>{c.who}</td><td>{jobs[c.job]}</td><td>{c.note}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <h2>How do you allow search but block training?</h2>
+  <p>Put the training crawlers in one group with a Disallow rule and leave everything else open.</p>
+  <pre tabindex="0"><code>{example}</code></pre>
+  <p>The <a href="/tools/robots-txt/">robots.txt builder</a> writes this file for you and lets you change each crawler.</p>
+  <h2>Does robots.txt control Google’s AI answers?</h2>
+  <p>Only through Googlebot. AI Overviews and AI Mode are part of Google Search, so blocking Google-Extended does not remove you from them. To limit how Google shows a page, use snippet controls such as nosnippet, or the generative AI setting in Search Console.</p>
+  <h2>Does every bot obey robots.txt?</h2>
+  <p>No. robots.txt is a request. <a href={sources.perplexity[1]}>Perplexity says</a> that Perplexity-User generally ignores it because a person asked for the page, and <a href={sources.openai[1]}>OpenAI says</a> its rules may not apply to ChatGPT-User. If a page must stay private, put it behind a login.</p>
+  <h2>Why is a crawler blocked when robots.txt allows it?</h2>
+  <p>A firewall or bot protection service is the usual reason. It can turn crawlers away before they ever read robots.txt. Check the settings at your host or CDN, then look in your server logs for the crawler’s name and the status code it received.</p>
+  <p>OpenAI and Perplexity publish the addresses their crawlers use, so you can check that a visitor is genuine. After you edit robots.txt, both say to allow about 24 hours for the change to take effect.</p>
+</Guide>

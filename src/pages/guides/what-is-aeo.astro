@@ -1,0 +1,36 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { sources } from '../../data/site.js';
+---
+<Guide path="/guides/what-is-aeo/" cites={['google', 'googleUpdates', 'geo', 'vercel']}
+  description="AEO means making a page easy for AI search to find, understand and quote. How it compares with SEO and GEO, and what Google says about all three."
+  answer="AEO, or answer engine optimization, is the work of making a page easy for AI search to find, understand and quote. Most of it is ordinary SEO. The differences are which crawlers you let in, how your text is served, and what you measure.">
+  <h2>What do SEO, AEO and GEO mean?</h2>
+  <p>The three terms describe one job from different angles.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison of SEO, AEO and GEO">
+    <table>
+      <thead><tr><th scope="col">Term</th><th scope="col">Stands for</th><th scope="col">Success looks like</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SEO</th><td>Search engine optimization</td><td>Your page ranks and people click it</td></tr>
+        <tr><th scope="row">AEO</th><td>Answer engine optimization</td><td>Your page is used and linked in a direct answer</td></tr>
+        <tr><th scope="row">GEO</th><td>Generative engine optimization</td><td>Your content shows up more in AI-written responses</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>GEO comes from <a href={sources.geo[1]}>a research paper presented at KDD 2024</a>. Its authors tested ways of editing content and reported visibility gains of up to 40% in generative engine responses. They also found that results varied by subject, so treat the figure as a best case from an experiment, not a forecast.</p>
+
+  <h2>What does Google say about AEO?</h2>
+  <p>Google says that optimizing for its generative AI features is <a href={sources.google[1]}>still SEO</a>. AI Overviews and AI Mode retrieve pages from the normal Search index using the core ranking systems, then link to pages that support the answer.</p>
+  <p>To be eligible, a page has to be indexed and allowed to appear with a snippet. The site also has to be included in generative AI features in Search Console. Meeting those conditions does not guarantee that a page will be shown.</p>
+
+  <h2>Where does the work really differ from SEO?</h2>
+  <h3>More crawlers to think about</h3>
+  <p>ChatGPT, Claude and Perplexity send their own crawlers. A site can be open to Googlebot and closed to all of them without anyone having decided that. The <a href="/guides/ai-crawlers/">guide to AI crawlers</a> lists which ones matter.</p>
+  <h3>Less tolerance for JavaScript</h3>
+  <p>Google runs scripts before it reads a page. In <a href={sources.vercel[1]}>a December 2024 study</a>, the other major AI crawlers fetched JavaScript files without running them. Text that only appears after a script runs may never reach those engines.</p>
+  <h3>Quotes as well as clicks</h3>
+  <p>An answer can use your sentence without sending a visit. Track where you are cited along with how much traffic you get.</p>
+
+  <h2>What can you ignore?</h2>
+  <p>For Google Search, you can ignore llms.txt files, splitting content into chunks, special AI schema, and rewriting pages in a style meant for machines. Google lists all four as unnecessary. FAQ rich results are gone too, having <a href={sources.googleUpdates[1]}>stopped appearing on 7 May 2026</a>.</p>
+</Guide>

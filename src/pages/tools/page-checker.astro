@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Checker from '../../components/Checker.astro';
+const description = 'Paste a page’s source to see what AI crawlers can read, what blocks a quote, and how each passage opens. Free, and nothing leaves your browser.';
+const url = new URL('/tools/page-checker/', Astro.site).href;
+---
+<Base title="Free AI visibility page checker" description={description} crumbs={[['Home', '/'], ['Page checker', '/tools/page-checker/']]}
+  schema={[{ '@type': 'WebApplication', name: 'Offcut page checker', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description }]}>
+  <div class="page-top"><Checker heading="h1" /></div>
+  <section class="sheet">
+    <div class="wrap prose">
+      <h2>What does the checker look for?</h2>
+      <p>The checker looks for things that stop a page being read or quoted. It covers noindex and snippet rules, how much text is in the HTML, the title and headings, structured data that doesn’t parse, dates and image descriptions.</p>
+      <h2>How are passages judged?</h2>
+      <p>Each passage is judged on its first sentence. A warm-up such as “In today’s busy world” is marked to fix. An opening that leans on earlier text, such as “This is why”, is worth a look because it loses its meaning when quoted alone.</p>
+      <h2>What can’t it see?</h2>
+      <p>The checker reads one page’s source. It can’t see your robots.txt, your firewall or whether an engine has quoted you. Use the <a href="/tools/robots-txt/">robots.txt builder</a> for the first, and read the <a href="/guides/get-cited/">guide to getting cited</a> for the rest.</p>
+    </div>
+  </section>
+</Base>

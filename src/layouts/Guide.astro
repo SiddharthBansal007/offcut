@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro';
+import { guides, sources, updated, updatedLabel } from '../data/site.js';
+const { path, answer, description, cites } = Astro.props;
+const guide = guides.find((g) => g.path === path);
+const others = guides.filter((g) => g.path !== path);
+---
+<Base title={guide.title} description={description} type="article" crumbs={[['Home', '/'], [guide.short, path]]}>
+  <article>
+    <header class="guide-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{guide.short}</span></nav>
+        <h1>{guide.title}</h1>
+        <p class="answer">{answer}</p>
+        <p class="small">Facts checked on <time datetime={updated}>{updatedLabel}</time></p>
+      </div>
+    </header>
+    <div class="sheet guide-body">
+      <div class="wrap prose">
+        <slot />
+        <h2>Sources</h2>
+        <ul>{cites.map((k) => <li><a href={sources[k][1]}>{sources[k][0]}</a></li>)}</ul>
+        <h2>Read next</h2>
+        <ul class="guides">{others.map((g) => <li><a href={g.path}><h3>{g.title}</h3><p>{g.summary}</p></a></li>)}</ul>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import Checker from '../components/Checker.astro';
+import { guides, sources } from '../data/site.js';
+
+const description = 'Offcut will show where AI search quotes you, who it quotes instead, and which passage to fix. Join the waitlist, and check a page free today.';
+const faq = [
+  ['What will Offcut do?', 'Offcut will track how AI search answers the questions your customers ask. For each answer it will record whether you are quoted, mentioned or absent, and which site is quoted instead. It is being designed to rank what to fix and show whether each fix worked.'],
+  ['Can I use Offcut now?', 'Not yet. Offcut is in development, and the waitlist is open. The page checker, the robots.txt builder and the guides are free and work today.'],
+  ['Which AI engines will Offcut track?', 'The plan is to cover ChatGPT, Google AI Overviews, Perplexity, Claude and Copilot. The list may change before launch.'],
+  ['What is AI search visibility?', 'AI search visibility is how often your site is quoted, named or linked in answers from tools such as Google AI Overviews, AI Mode, ChatGPT search, Claude, Perplexity and Copilot. It differs from ranking because the reader may see one of your sentences without opening your page.'],
+  ['Is AEO different from SEO?', 'AEO, or answer engine optimization, mostly overlaps with SEO. Google says that optimizing for its generative AI features is still SEO. The extra work is letting other companies’ crawlers in, serving text without JavaScript, and tracking citations as well as clicks.'],
+  ['Do I need an llms.txt file?', 'Not for Google. Google Search ignores llms.txt, and having one neither helps nor hurts you there. Keep one if another tool you care about reads it.'],
+  ['Will blocking GPTBot remove me from ChatGPT search?', 'No. GPTBot is for training and OAI-SearchBot is for search, and OpenAI treats the two settings separately. You can block GPTBot and still appear in ChatGPT search answers.'],
+  ['Can anyone guarantee a citation?', 'No. Google says that meeting every requirement does not guarantee a page will be crawled, indexed or shown. You can make a page easy to reach, read and quote. The engine makes the final choice.'],
+];
+const schema = [
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title="AI search visibility platform: get quoted by AI | Offcut" description={description} schema={schema}>
+  <div class="story" data-story>
+    <div class="stage-track" aria-hidden="true"><div class="stage"><canvas></canvas></div></div>
+
+    <section class="step hero" data-step>
+      <div class="panel">
+        <h1>Be the passage AI search quotes</h1>
+        <p class="lead">AI search lifts a few lines and links the source. We’re building Offcut to show you where those lines are yours, who gets quoted instead, and what to fix next.</p>
+        <p class="actions"><a class="btn" href="/waitlist/">Join the waitlist</a><a class="link" href="#check">Check a page free</a></p>
+      </div>
+    </section>
+
+    <section class="step" id="how" data-step>
+      <div class="panel">
+        <h2>First, it has to get in</h2>
+        <p>Each AI company sends its own crawlers. If robots.txt or a firewall turns one away, your page cannot be read there, however good it is.</p>
+        <fieldset class="switch">
+          <legend>The crawler is</legend>
+          <label><input type="radio" name="access" value="open" checked /><span>Allowed</span></label>
+          <label><input type="radio" name="access" value="blocked" /><span>Blocked</span></label>
+        </fieldset>
+        <p class="note" data-access-note aria-live="polite">The crawler can fetch the page, so everything after this step is possible.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step>
+      <div class="panel">
+        <h2>It reads your HTML, not your screen</h2>
+        <p>Watch the reviews box empty out. It was added by JavaScript. Google runs scripts, but <a href={sources.vercel[1]}>a 2024 study by Vercel and MERJ</a> found that the OpenAI, Anthropic and Perplexity crawlers it measured did not.</p>
+        <p class="do">Put the words that matter in the HTML your server sends.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step>
+      <div class="panel">
+        <h2>The page comes apart</h2>
+        <p>Answer engines work with parts of a page as well as the whole. Google calls this showing the relevant piece. You don’t have to chop up your writing for it, but each section should still make sense when it stands alone.</p>
+        <p class="do">Name the subject in the first sentence under every heading.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step>
+      <div class="panel">
+        <h2>A question picks the piece</h2>
+        <p>One question often becomes several searches behind the scenes. The passages that answer them rise, and the rest stay on the mat. Try one.</p>
+        <fieldset class="switch stack">
+          <legend>Somebody asks</legend>
+          <label><input type="radio" name="question" value="counter" checked /><span>How long does sourdough last?</span></label>
+          <label><input type="radio" name="question" value="freezer" /><span>Can I freeze sourdough?</span></label>
+          <label><input type="radio" name="question" value="price" /><span>What does a loaf cost?</span></label>
+        </fieldset>
+        <p class="note" data-match-note aria-live="polite">“On the counter” answers it in one sentence, so that passage rises.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step>
+      <div class="panel">
+        <h2>One piece gets quoted</h2>
+        <p data-quote-note>The passage gives the number and the condition in one sentence, so it can be quoted whole.</p>
+        <p>The warm-up about thousands of years of bread is an offcut. So is everything else, until somebody asks a different question.</p>
+        <p class="small">This is a simplified picture with an invented bakery. Real engines also weigh relevance, quality and trust across the whole web.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="matted" id="platform">
+    <div class="wrap">
+      <h2>See every answer you’re missing from</h2>
+      <p class="intro">This is a preview of what we’re building. Offcut will ask AI search your customers’ questions, week after week. Pick any answer to see the lines it used and whose they were.</p>
+      <Board />
+      <p class="after-board"><a class="link" href="/platform/">See the plan for the platform</a></p>
+    </div>
+  </section>
+
+  <section class="sheet" id="rewrite">
+    <div class="wrap">
+      <h2>Same facts, better opening</h2>
+      <p class="intro">Drag the blade across. Both versions know the answer, but only one says it first.</p>
+      <div class="wipe" data-wipe>
+        <div class="ver before">
+          <p class="ver-label">Before</p>
+          <p class="ver-text">In today’s busy world, we all want our bread to last. There are many factors to consider when it comes to storage. It really depends, but if you follow these tips, it should be good for around four to five days.</p>
+        </div>
+        <div class="ver after">
+          <p class="ver-label">After</p>
+          <p class="ver-text">A whole sourdough loaf keeps for four to five days at room temperature. Store it in a paper bag or cut side down on a board. To keep it longer, slice it and freeze it for up to three months.</p>
+        </div>
+        <input type="range" min="0" max="100" value="76" aria-label="Move between the before and after versions" />
+        <span class="blade" aria-hidden="true"></span>
+      </div>
+      <p class="aside">The second version is not written for robots. Google says you don’t need a special style for AI search. It is simply clearer, and clear sentences survive being quoted.</p>
+    </div>
+  </section>
+
+  <Checker />
+
+  <section class="sheet" id="guides">
+    <div class="wrap">
+      <h2>Go deeper</h2>
+      <ul class="guides">
+        {guides.map((g) => <li><a href={g.path}><h3>{g.title}</h3><p>{g.summary}</p></a></li>)}
+      </ul>
+      <div class="faq">
+        <h2>Questions people ask</h2>
+        <div>
+          {faq.map(([q, a], i) => <details open={i === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="matted" id="skip">
+    <div class="wrap">
+      <h2>Advice for the offcuts bin</h2>
+      <p class="intro">Five tips still turn up in AEO checklists. <a href={sources.google[1]}>Google’s own guide</a> says you can skip the first three for Google Search, and the last two have rules of their own.</p>
+      <dl class="bin">
+        <div><dt>Publish an llms.txt file</dt><dd>Google Search ignores it. It’s harmless to keep for other tools.</dd></div>
+        <div><dt>Chop pages into chunks</dt><dd>Google’s systems can find the relevant piece of a page that covers several topics.</dd></div>
+        <div><dt>Add special AI schema</dt><dd>There isn’t any. Structured data is optional here, though still useful for rich results.</dd></div>
+        <div><dt>Mark up FAQs for rich results</dt><dd>FAQ rich results <a href={sources.googleUpdates[1]}>stopped appearing in Google Search</a> on 7 May 2026.</dd></div>
+        <div><dt>Make a page for every phrasing</dt><dd>Done mainly to steer rankings or AI answers, this breaks Google’s scaled content abuse policy.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sheet closing">
+    <div class="wrap">
+      <h2>Find out who’s being quoted instead of you</h2>
+      <p class="intro">Offcut is in development. Join the waitlist and we’ll write when you can try it.</p>
+      <p class="actions"><a class="btn dark" href="/waitlist/">Join the waitlist</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../scripts/story.js';
+</script>

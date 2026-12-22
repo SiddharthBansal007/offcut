@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+const steps = [
+  ['Track', 'Choose the questions that matter to you. Offcut will ask them every week and keep each answer with its sources. The plan is to cover ChatGPT, AI Overviews, Perplexity, Claude and Copilot.'],
+  ['Prioritize', 'Every lost answer will name the site that won it. Questions will be ranked by how many engines quote someone else, so the biggest gap comes first.'],
+  ['Fix', 'You’ll see the passage that was quoted next to yours. The usual causes are plain: the answer comes too late, loads with JavaScript, or isn’t on the page.'],
+  ['Prove', 'Each change will be marked on the timeline, so you can see which answers moved after it and which didn’t.'],
+];
+---
+<Base title="How Offcut will track AI search visibility" description="A preview of Offcut, now in development. It will record which AI answers quote you, rank the ones you lose, and show whether each fix worked." crumbs={[['Home', '/'], ['Platform', '/platform/']]}>
+  <section class="matted page-top">
+    <div class="wrap">
+      <h1>From missing to quoted, one passage at a time</h1>
+      <p class="intro">Offcut is in development. It will record which AI answers quote you and which quote someone else, then help you win back the ones that matter.</p>
+      <h2 class="sr">Example board</h2>
+      <Board />
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap">
+      <h2>How it will work</h2>
+      <ol class="loop">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="matted">
+    <div class="wrap teams">
+      <h2>Who it’s for</h2>
+      <div><h3>In-house marketing teams</h3><p>Agree on one list of questions, see where rivals are quoted, and show what each content change did.</p></div>
+      <div><h3>Agencies</h3><p>Keep a board for each client, and bring the actual answers to the monthly review instead of a score.</p></div>
+    </div>
+  </section>
+  <section class="sheet closing">
+    <div class="wrap">
+      <h2>Try it when it’s ready</h2>
+      <p class="actions"><a class="btn dark" href="/waitlist/">Join the waitlist</a><a class="link" href="/tools/page-checker/">Check a page free</a></p>
+    </div>
+  </section>
+</Base>

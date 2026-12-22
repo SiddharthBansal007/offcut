@@ -1,0 +1,28 @@
+{
+  "name": "offcut",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:seo": "node scripts/check-seo.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^6.4.8",
+    "three": "^0.188.0"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "sharp": "^0.35.5",
+    "css-what": "^8.0.1"
+  }
+}
