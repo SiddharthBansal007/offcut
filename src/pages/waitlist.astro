@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+// The form lives in Tally: edit its questions and read sign-ups there.
+const form = 'Qo0VD1';
+const embed = `https://tally.so/embed/${form}?alignLeft=1&hideTitle=1&transparentBackground=1`;
 ---
 <Base title="Join the waitlist" description="Offcut is in development. Join the waitlist to hear when you can try it, and tell us the question you most want AI search to quote you on." crumbs={[['Home', '/'], ['Waitlist', '/waitlist/']]}>
   <section class="matted page-top">
@@ -10,17 +12,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
         <p class="intro">Offcut isn’t ready yet. Leave your email and we’ll write when you can try it.</p>
         <p class="small">The <a href="/tools/page-checker/">page checker</a> and <a href="/tools/robots-txt/">robots.txt builder</a> are free and work today.</p>
       </div>
-      <form class="card" data-waitlist data-endpoint={endpoint} action={endpoint || undefined} method="post" novalidate>
-        <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" /><p class="error" id="email-error"></p></div>
-        <div><label for="website">Website (optional)</label><input id="website" name="website" inputmode="url" autocomplete="url" aria-describedby="website-error" /><p class="error" id="website-error"></p></div>
-        <div><label for="question">A question you want to be quoted on (optional)</label><input id="question" name="question" /></div>
-        <button class="btn" type="submit">Join the waitlist</button>
-        <p class="form-status" data-form-status role="status"></p>
-        <p class="small">We’ll only use your email to contact you about Offcut.</p>
-      </form>
+      <div class="card">
+        <iframe class="tally" src={embed} title="Offcut waitlist form" width="100%" height="440"></iframe>
+        <p class="small">Form not showing? <a href={`https://tally.so/r/${form}`}>Open it on Tally</a>.</p>
+        <p class="small">We’ll only use your email to contact you about Offcut. Sign-ups are stored by Tally, our form provider.</p>
+      </div>
     </div>
   </section>
 </Base>
-<script>
-  import '../scripts/waitlist.js';
-</script>

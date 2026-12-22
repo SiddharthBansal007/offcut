@@ -31,4 +31,4 @@ Design guidance came from [Impeccable](https://github.com/pbakaus/impeccable) (A
 
 The product is not built yet, so the copy says "will" and the board is labelled as a preview. When it launches, update `index.astro`, `platform.astro`, `Board.astro` and `llms.txt.js`, and add `SoftwareApplication` structured data to the homepage.
 
-The waitlist form sends nothing until `PUBLIC_FORM_ENDPOINT` is set in `.env`.
+The waitlist form is hosted by Tally and embedded in `src/pages/waitlist.astro`. Edit its questions and read sign-ups in the Tally dashboard.
